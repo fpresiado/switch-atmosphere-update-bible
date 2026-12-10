@@ -139,4 +139,22 @@ The scripted overwrite attempts (rows 2) left the card unchanged rather than hal
 
 ---
 
+## 9. Follow-up (added later on 2026-12-10): did the update fix the memory problem?
+
+**REPORTED by the owner:** after the update, the memory readout in UltraCam's overlay (`Memory 3185.2/3189.0 MB`, `Reserve 31.6/32.0 MB`) is the same as before. **The update alone did not change it.**
+
+**Test done and undone:** three optional background modules (a clock tool, a fan controller and an overlay loader) were switched off, not deleted, after a backup, and the owner played again. **No change in the readout**, so those modules are not what it measures. They were switched back on at the owner's request, and their boot settings were checked against the backup.
+
+**What UltraCam's own log showed (VERIFIED, read from the card in hekate USB mode):**
+- UltraCam Wilds EA 22.0, built Nov 23 2026, on Breath of the Wild **1.9.0** (the game's latest version, released 2026-02-17; the owner reports UltraCam has worked on it for 5-6 months).
+- At launch it logs `process used=3185 MB total=3189 MB`. This is the game's own memory pool as UltraCam sees it at launch, not memory being used up by features.
+- UltraCam reserves its own 32 MB heap (`ReserveHeap 32 MB`), and the overlay shows it nearly full.
+- **57 patches listed, 11 unresolved** in the last two sessions: ProjectionSwitch, Ragdoll, TripleBuffer0 to 3, Magnesis, Music, StaminaRegen, StaminaBow, FlurryRush.
+
+**Interpretation (UNVERIFIED):** the "extra features that will not load" may be those unresolved patches, not a memory shortage. Atmosphere's 16 MB / 40 MB figure applies to custom system modules, which Atmosphere's notes say are carved out of a different pool from the game's, so it is not expected to change the game's number. A question was drafted for UltraCam's author about what `Memory` and `Reserve` count and whether the 11 patches are expected on 1.9.0. **No answer yet.**
+
+**Honest status:** the update itself (Atmosphere 1.12.2, hekate 6.5.5) is done and verified. The memory limitation is **not fixed and its cause is not proven.**
+
+---
+
 *This guide was brought to you by **Future @I LLC** — [futureati.app](https://futureati.app).*
